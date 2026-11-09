@@ -262,7 +262,7 @@ class TestAuthorizationCheck(unittest.TestCase):
         }
         self.client = Client(self.config)
 
-    def test_authorization_check_calls_apps_endpoint(self):
+    def test_authorization_check_calls_tables_endpoint(self):
         """Valid creds: a lightweight request to the tables endpoint is made."""
         with patch.object(self.client, "make_request", return_value=[]) as mock_request:
             self.client.do_authorization_check()
