@@ -669,7 +669,7 @@ class ParentBaseStream(IncrementalStream):
         return state
 
 
-class ChildBaseStream(IncrementalStream):
+class ChildBaseStream(IncrementalStream):  # pylint: disable=abstract-method
     """Base Class for Child Stream."""
     def __init__(self, client, catalog):
         super().__init__(client, catalog)
