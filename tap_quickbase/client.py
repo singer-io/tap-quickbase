@@ -48,6 +48,8 @@ def raise_for_error(response: requests.Response) -> None:
                 f"HTTP-error-code: {response.status_code}, "
                 f"Error: {response_json.get('message', error_message)}"
             )
+            if response_json.get("description"):
+                message += f" - {response_json['description']}"
         exc = ERROR_CODE_EXCEPTION_MAPPING.get(response.status_code, {}).get(
             "raise_exception"
         )
