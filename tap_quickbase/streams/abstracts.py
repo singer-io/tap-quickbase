@@ -1,4 +1,5 @@
 """Abstract stream base classes and shared sync/pagination helpers."""
+# pylint: disable=abstract-method
 
 from abc import ABC, abstractmethod
 import json
@@ -669,7 +670,7 @@ class ParentBaseStream(IncrementalStream):
         return state
 
 
-class ChildBaseStream(IncrementalStream):  # pylint: disable=abstract-method
+class ChildBaseStream(IncrementalStream):
     """Base Class for Child Stream."""
     def __init__(self, client, catalog):
         super().__init__(client, catalog)
