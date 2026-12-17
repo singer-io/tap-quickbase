@@ -36,37 +36,37 @@ class QuickbaseInterruptedSyncTest(InterruptedSyncTest, QuickbaseBaseTest):
             "currently_syncing": "project_inventory_starter_app__connectors",
             "bookmarks": {
                 "project_inventory_starter_app__projects": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__inventory": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__purchase_orders": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__purchase_order_line_items": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__inventory_usage": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__connectors": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__connector_versions": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__connector_logs": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__connector_performance": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__connector_performance_alerts": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
                 "project_inventory_starter_app__connector_log_attachments": {
-                    "date_modified": "2025-12-01T00:00:00.000000Z"
+                    "date_modified": "2022-01-01T00:00:00.000000Z"
                 },
             },
         }
