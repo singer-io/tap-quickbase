@@ -48,6 +48,8 @@ def raise_for_error(response: requests.Response) -> None:
                 f"HTTP-error-code: {response.status_code}, "
                 f"Error: {response_json.get('message', error_message)}"
             )
+            if response_json.get("description"):
+                message += f" - {response_json['description']}"
         exc = ERROR_CODE_EXCEPTION_MAPPING.get(response.status_code, {}).get(
             "raise_exception"
         )
@@ -86,6 +88,20 @@ class Client:
 
     def __exit__(self, exception_type, exception_value, traceback):
         self._session.close()
+
+    def do_authorization_check(self) -> None:
+        """Validate the configured credentials before discovery.
+
+        Makes the same lightweight ``GET /v1/tables?appId=`` request that
+        discovery relies on, so that connection creation fails fast when the
+        user token, realm hostname or app ID are invalid, instead of silently
+        succeeding with only static streams. Any authorization/HTTP error
+        raised here is propagated to the caller.
+        """
+        app_id = self.config.get("qb_appid")
+        self.make_request(
+            "GET", f"{self.base_url}/v1/tables", params={"appId": app_id}
+        )
 
     def authenticate(self, headers: Dict, params: Dict) -> Tuple[Dict, Dict]:
         """Authenticates the request with the token"""

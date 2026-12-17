@@ -1,4 +1,5 @@
 """Abstract stream base classes and shared sync/pagination helpers."""
+# pylint: disable=abstract-method
 
 from abc import ABC, abstractmethod
 import json

@@ -1,4 +1,4 @@
-version: 2
+version: 2.1
 jobs:
   build:
     docker:
@@ -40,7 +40,6 @@ jobs:
             run-test --tap=tap-quickbase tests
 
 workflows:
-  version: 2
   commit:
     jobs:
       - build:
