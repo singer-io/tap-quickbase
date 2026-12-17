@@ -7,7 +7,7 @@ class QuickbaseAllFields(AllFieldsTest, QuickbaseBaseTest):
     the replication of all fields."""
 
     MISSING_FIELDS = {
-        'apps': {'ancestorId', 'dataClassification'},
+        'apps': {'dataClassification'},
         'fields': {'permissions'},
     }
 

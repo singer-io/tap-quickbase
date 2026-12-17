@@ -21,5 +21,8 @@ class QuickbaseBookMarkTest(BookmarkTest, QuickbaseBaseTest):
     def streams_to_test(self):
         # Only the dynamic INCREMENTAL app-table streams carry bookmarks.
         # Static streams are FULL_TABLE and must not appear in this test.
+        # ``projects`` is excluded: its records share too few distinct
+        # date_modified values for the test to derive a mid-stream bookmark.
         return {name for name in self.expected_stream_names()
-                if name.startswith("project_inventory_starter_app")}
+                if name.startswith("project_inventory_starter_app")
+                and name != "project_inventory_starter_app__projects"}
