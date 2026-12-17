@@ -21,26 +21,14 @@ class QuickbaseBookMarkTest(BookmarkTest, QuickbaseBaseTest):
     def streams_to_test(self):
         # Only the dynamic INCREMENTAL app-table streams carry bookmarks.
         # Static streams are FULL_TABLE and must not appear in this test.
+        # inventory, inventory_usage and projects are excluded: they have fewer
+        # than two distinct date_modified values, so no mid-stream bookmark
+        # can be derived.
+        excluded = {
+            "project_inventory_starter_app__inventory",
+            "project_inventory_starter_app__inventory_usage",
+            "project_inventory_starter_app__projects",
+        }
         return {name for name in self.expected_stream_names()
-                if name.startswith("project_inventory_starter_app")}
-
-    def calculate_new_bookmarks(self):
-        """Like the base implementation, but logs every stream's distinct
-        replication values and skips streams with fewer than two values prior
-        to the bookmark instead of raising IndexError."""
-        new_bookmarks = {}
-        for stream, records in BookmarkTest.synced_records_1.items():
-            replication_key = next(iter(self.expected_replication_keys(stream)))
-            bookmark = self.parse_date(self.get_bookmark_value(
-                BookmarkTest.state_1, self.get_stream_id(stream)))
-            all_values = sorted({
-                message['data'][replication_key] for message in records['messages']
-                if message['action'] == 'upsert'})
-            values = [value for value in all_values
-                      if self.parse_date(value) < bookmark - self.expected_lookback_window(stream)]
-            print(f"DISTINCT {stream}: all={all_values} prior_to_bookmark={values}")
-            if len(values) >= 2:
-                new_bookmarks[self.get_stream_id(stream)] = {
-                    replication_key: self.timedelta_formatted(
-                        self.parse_date(values[-2]), date_format=self.bookmark_format)}
-        return new_bookmarks
+                if name.startswith("project_inventory_starter_app")
+                and name not in excluded}
