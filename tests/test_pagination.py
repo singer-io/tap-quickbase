@@ -23,7 +23,7 @@ class QuickbasePaginationTest(PaginationTest, QuickbaseBaseTest):
             'events',
             'reports',
         }
-        # Dynamic streams (data_connector_management__*) have 8 records each.
+        # Dynamic streams (project_inventory_starter_app__*) have 8 records each.
         # With page_size=5 they produce 2 pages, so they are included.
         return {
             name for name in self.expected_stream_names()

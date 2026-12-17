@@ -105,46 +105,81 @@ class QuickbaseBaseTest(BaseCase):
             # ----------------------------------------------------------------
             # Dynamic streams – discovered at runtime from the QB application.
             # Stream name format: <sanitized_app_name>__<sanitized_table_name>
-            # e.g. data_connector_management__connectors
+            # e.g. project_inventory_starter_app__connectors
             # Primary key = record_id (QB field 3, "Record ID#" → sanitized).
             # Replication key = date_modified (QB field 2) → INCREMENTAL.
             # ----------------------------------------------------------------
-            "data_connector_management__connectors": {
+            "project_inventory_starter_app__projects": {
                 cls.PRIMARY_KEYS: {"record_id"},
                 cls.REPLICATION_METHOD: cls.INCREMENTAL,
                 cls.REPLICATION_KEYS: {"date_modified"},
                 cls.OBEYS_START_DATE: True,
                 cls.API_LIMIT: 5
             },
-            "data_connector_management__connector_versions": {
+            "project_inventory_starter_app__inventory": {
                 cls.PRIMARY_KEYS: {"record_id"},
                 cls.REPLICATION_METHOD: cls.INCREMENTAL,
                 cls.REPLICATION_KEYS: {"date_modified"},
                 cls.OBEYS_START_DATE: True,
                 cls.API_LIMIT: 5
             },
-            "data_connector_management__connector_logs": {
+            "project_inventory_starter_app__purchase_orders": {
                 cls.PRIMARY_KEYS: {"record_id"},
                 cls.REPLICATION_METHOD: cls.INCREMENTAL,
                 cls.REPLICATION_KEYS: {"date_modified"},
                 cls.OBEYS_START_DATE: True,
                 cls.API_LIMIT: 5
             },
-            "data_connector_management__connector_performance": {
+            "project_inventory_starter_app__purchase_order_line_items": {
                 cls.PRIMARY_KEYS: {"record_id"},
                 cls.REPLICATION_METHOD: cls.INCREMENTAL,
                 cls.REPLICATION_KEYS: {"date_modified"},
                 cls.OBEYS_START_DATE: True,
                 cls.API_LIMIT: 5
             },
-            "data_connector_management__connector_performance_alerts": {
+            "project_inventory_starter_app__inventory_usage": {
                 cls.PRIMARY_KEYS: {"record_id"},
                 cls.REPLICATION_METHOD: cls.INCREMENTAL,
                 cls.REPLICATION_KEYS: {"date_modified"},
                 cls.OBEYS_START_DATE: True,
                 cls.API_LIMIT: 5
             },
-            "data_connector_management__connector_log_attachments": {
+            "project_inventory_starter_app__connectors": {
+                cls.PRIMARY_KEYS: {"record_id"},
+                cls.REPLICATION_METHOD: cls.INCREMENTAL,
+                cls.REPLICATION_KEYS: {"date_modified"},
+                cls.OBEYS_START_DATE: True,
+                cls.API_LIMIT: 5
+            },
+            "project_inventory_starter_app__connector_versions": {
+                cls.PRIMARY_KEYS: {"record_id"},
+                cls.REPLICATION_METHOD: cls.INCREMENTAL,
+                cls.REPLICATION_KEYS: {"date_modified"},
+                cls.OBEYS_START_DATE: True,
+                cls.API_LIMIT: 5
+            },
+            "project_inventory_starter_app__connector_logs": {
+                cls.PRIMARY_KEYS: {"record_id"},
+                cls.REPLICATION_METHOD: cls.INCREMENTAL,
+                cls.REPLICATION_KEYS: {"date_modified"},
+                cls.OBEYS_START_DATE: True,
+                cls.API_LIMIT: 5
+            },
+            "project_inventory_starter_app__connector_performance": {
+                cls.PRIMARY_KEYS: {"record_id"},
+                cls.REPLICATION_METHOD: cls.INCREMENTAL,
+                cls.REPLICATION_KEYS: {"date_modified"},
+                cls.OBEYS_START_DATE: True,
+                cls.API_LIMIT: 5
+            },
+            "project_inventory_starter_app__connector_performance_alerts": {
+                cls.PRIMARY_KEYS: {"record_id"},
+                cls.REPLICATION_METHOD: cls.INCREMENTAL,
+                cls.REPLICATION_KEYS: {"date_modified"},
+                cls.OBEYS_START_DATE: True,
+                cls.API_LIMIT: 5
+            },
+            "project_inventory_starter_app__connector_log_attachments": {
                 cls.PRIMARY_KEYS: {"record_id"},
                 cls.REPLICATION_METHOD: cls.INCREMENTAL,
                 cls.REPLICATION_KEYS: {"date_modified"},

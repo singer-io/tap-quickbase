@@ -3,10 +3,10 @@ from tap_tester.base_suite_tests.start_date_test import StartDateTest
 
 
 class QuickbaseStartDateTest(StartDateTest, QuickbaseBaseTest):
-    """Test start date handling for the six dynamic INCREMENTAL app-table streams.
+    """Test start date handling for the dynamic INCREMENTAL app-table streams.
 
     Static streams are FULL_TABLE and do not obey start_date.
-    Dynamic streams (``data_connector_management__*``) are INCREMENTAL with ``OBEYS_START_DATE=True``
+    Dynamic streams (``project_inventory_starter_app__*``) are INCREMENTAL with ``OBEYS_START_DATE=True``
     and send a server-side ``date_modified > bookmark_epoch_ms`` WHERE clause
     to the Quickbase API, so they correctly honour the start date.
 
@@ -22,9 +22,9 @@ class QuickbaseStartDateTest(StartDateTest, QuickbaseBaseTest):
         return "tap_tester_quickbase_start_date_test"
 
     def streams_to_test(self):
-        # Only the six dynamic INCREMENTAL streams obey start_date.
+        # Only the dynamic INCREMENTAL streams obey start_date.
         return {name for name in self.expected_stream_names()
-                if name.startswith("data_connector_management")}
+                if name.startswith("project_inventory_starter_app")}
 
     @property
     def start_date_1(self):
